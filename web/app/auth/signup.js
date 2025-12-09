@@ -1,22 +1,16 @@
 import { View, Text, StyleSheet } from 'react-native';
-import Button from '../../components/Button';
-import Input from '../../components/Input';
+import SignupForm from '../../components/SignupForm';
 
 export default function Signup() {
-  const handleSignup = () => {
-    // Add signup logic here
-    console.log('Signup pressed');
+  const handleSignupSuccess = (data) => {
+    console.log('User created:', data);
+    // Navigate to login or dashboard
   };
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Sign Up</Text>
-      
-      <Input placeholder="Email" />
-      <Input placeholder="Password" secureTextEntry />
-      <Input placeholder="Confirm Password" secureTextEntry />
-      
-      <Button title="Sign Up" onPress={handleSignup} />
+      <SignupForm onSignupSuccess={handleSignupSuccess} />
     </View>
   );
 }

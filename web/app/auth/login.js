@@ -1,21 +1,18 @@
-import { View, Text, StyleSheet } from 'react-native';
-import Button from '../../components/Button';
-import Input from '../../components/Input';
+import { useState } from 'react';
+import { View, Text, StyleSheet, Alert } from 'react-native';
+import LoginForm from '../../components/LoginForm';
+
 
 export default function Login() {
-  const handleLogin = () => {
-    // Add login logic here
-    console.log('Login pressed');
+  const handleLoginSuccess = (data) => {
+    console.log('User logged in:', data);
+    // Navigate to dashboard or store token
   };
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Login</Text>
-      
-      <Input placeholder="Email" />
-      <Input placeholder="Password" secureTextEntry />
-      
-      <Button title="Login" onPress={handleLogin} />
+      <LoginForm onLoginSuccess={handleLoginSuccess} />
     </View>
   );
 }

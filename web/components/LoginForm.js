@@ -1,0 +1,72 @@
+import { useState } from 'react';
+import { View, StyleSheet, Alert } from 'react-native';
+import Button from './Button';
+import Input from './Input';
+
+export default function LoginForm({ onLoginSuccess }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
+    if (!email || !password) {
+      Alert.alert('Error', 'Please fill in all fields');
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    try {
+      const response = await fetch('http://localhost:8080/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        Alert.alert('Success', 'Welcome back!');
+        onLoginSuccess?.(result);
+      } else {
+        Alert.alert('Login Failed', result.error || 'Invalid credentials');
+      }
+    } catch (err) {
+      Alert.alert('Error', 'Cannot reach server');
+      console.error(err);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <View style={styles.form}>
+      <Input 
+        placeholder="Email" 
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
+        editable={!isSubmitting}
+      />
+      <Input 
+        placeholder="Password" 
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+        editable={!isSubmitting}
+      />
+      <Button 
+        title={isSubmitting ? "Signing in..." : "Login"} 
+        onPress={handleSubmit}
+        disabled={isSubmitting}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  form: {
+    width: '100%',
+  },
+});
