@@ -8,8 +8,8 @@ import (
 )
 
 type PasswordHasher interface {
-	ToHash(string) string
-	FromHash(string) string
+	ToHash(string) (string, error)
+	CompareHash(string, string) bool
 }
 
 type User struct {

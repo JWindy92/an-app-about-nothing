@@ -48,13 +48,12 @@ func (api *Api) LoginHandler(c *gin.Context) {
 	user, err := api.UserService.FindByEmail(&api.DB, req.Email)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
 	}
-	is_auth, err := api.UserService.Authenticator.CheckPassword(req.Password, user.PasswordHash)
-	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-	}
+	is_auth := api.UserService.Authenticator.CheckPassword(req.Password, user.PasswordHash)
 	if !is_auth {
 		c.JSON(http.StatusForbidden, gin.H{"error": "invalid username or password"})
+		return
 	}
 	c.JSON(http.StatusOK, gin.H{
 		"user": user,

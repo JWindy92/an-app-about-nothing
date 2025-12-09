@@ -4,7 +4,7 @@ import "github.com/JWindy92/an-app-about-nothing/internal/datastore"
 
 type UserAuthenticator interface {
 	PasswordHasher
-	CheckPassword(string, string) (bool, error)
+	CheckPassword(string, string) bool
 }
 type UserService struct {
 	Authenticator UserAuthenticator
@@ -12,7 +12,11 @@ type UserService struct {
 
 func (s *UserService) SaveUser(db *datastore.PostgresDB, user *User) error {
 	if user.Password != "" {
-		user.PasswordHash = s.Authenticator.ToHash(user.Password)
+		hash, err := s.Authenticator.ToHash(user.Password)
+		if err != nil {
+			return nil
+		}
+		user.PasswordHash = hash
 	}
 	return user.Save(db)
 }

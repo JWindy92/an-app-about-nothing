@@ -35,7 +35,7 @@ func main() {
 	api := api.Api{
 		DB: *db,
 		UserService: users.UserService{
-			Authenticator: &auth.DummyAuthenticator{},
+			Authenticator: &auth.DefaultAuthenticator{},
 		},
 	}
 	r := gin.Default()
