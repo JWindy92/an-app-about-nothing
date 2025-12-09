@@ -1,18 +1,31 @@
-import { View, Text, StyleSheet } from 'react-native';
-import { Link } from 'expo-router';
+import { View, StyleSheet } from 'react-native';
+import { Text, Button } from 'react-native-paper';
+import { useRouter } from 'expo-router';
 
 export default function Home() {
+  const router = useRouter();
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>An App About Nothing</Text>
+      <Text variant="headlineLarge" style={styles.title}>
+        An App About Nothing
+      </Text>
       
-      <Link href="/auth/login" style={styles.link}>
-        <Text>Go to Login</Text>
-      </Link>
+      <Button 
+        mode="contained" 
+        onPress={() => router.push('/auth/login')}
+        style={styles.button}
+      >
+        Go to Login
+      </Button>
       
-      <Link href="/auth/signup" style={styles.link}>
-        <Text>Go to Sign Up</Text>
-      </Link>
+      <Button 
+        mode="outlined" 
+        onPress={() => router.push('/auth/signup')}
+        style={styles.button}
+      >
+        Go to Sign Up
+      </Button>
     </View>
   );
 }
@@ -25,13 +38,11 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 30,
+    marginBottom: 40,
+    textAlign: 'center',
   },
-  link: {
-    marginVertical: 10,
-    fontSize: 16,
-    color: '#007AFF',
+  button: {
+    marginVertical: 8,
+    minWidth: 200,
   },
 });

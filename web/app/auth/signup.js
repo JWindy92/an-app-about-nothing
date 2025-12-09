@@ -1,5 +1,6 @@
-import { View, Text, StyleSheet } from 'react-native';
-import SignupForm from '../../components/SignupForm';
+import { View, StyleSheet } from 'react-native';
+import { Text, Button, TextInput } from 'react-native-paper';
+import SignupForm from '../../components/RegisterForm';
 
 export default function Signup() {
   const handleSignupSuccess = (data) => {

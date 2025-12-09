@@ -1,11 +1,31 @@
 import { Stack } from 'expo-router';
+import { PaperProvider, MD3DarkTheme } from 'react-native-paper';
+
+const theme = {
+  ...MD3DarkTheme,
+  colors: {
+    ...MD3DarkTheme.colors,
+    primary: '#007AFF',
+    background: '#000000',
+    surface: '#000000',
+    text: '#FFFFFF',
+  },
+};
 
 export default function Layout() {
   return (
-    <Stack>
-      <Stack.Screen name="index" options={{ title: 'Home' }} />
-      <Stack.Screen name="auth/login" options={{ title: 'Login' }} />
-      <Stack.Screen name="auth/signup" options={{ title: 'Sign Up' }} />
-    </Stack>
+    <PaperProvider theme={theme}>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: theme.colors.background },
+          headerTintColor: theme.colors.text,
+          contentStyle: { backgroundColor: theme.colors.background },
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: 'Home' }} />
+        <Stack.Screen name="auth/login" options={{ title: 'Login' }} />
+        <Stack.Screen name="auth/signup" options={{ title: 'Sign Up' }} />
+      </Stack>
+    </PaperProvider>
   );
 }
