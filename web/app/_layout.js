@@ -5,13 +5,14 @@ const theme = {
   ...MD3DarkTheme,
   colors: {
     ...MD3DarkTheme.colors,
-    primary: '#007AFF',
+    primary: '#FFFFFF',
     background: '#000000',
     surface: '#000000',
     text: '#FFFFFF',
     onSurface: '#FFFFFF',      // Input text color
     onSurfaceVariant: '#999',
   },
+  roundness: 1,
 };
 
 export default function Layout() {

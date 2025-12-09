@@ -1,55 +1,49 @@
 import { View, StyleSheet } from 'react-native';
 import { Text, Button } from 'react-native-paper';
 import { useRouter } from 'expo-router';
+import { globalStyles } from '../constants/styles';
+import CenteredContainer from '../components/CenteredContainer';
+
 
 export default function Home() {
   const router = useRouter();
 
   return (
-    <View style={styles.container}>
-    {/* <View> */}
-      <Text variant="headlineLarge" style={styles.title}>
-      {/* <Text variant="headlineLarge"> */}
-        An App About Nothing
-      </Text>
-      
-      <Button 
-        mode="contained" 
-        onPress={() => router.push('/auth/login')}
-      >
-        Go to Login
-      </Button>
-      
-      <Button 
-        mode="outlined" 
-        onPress={() => router.push('/auth/signup')}
-      >
-        Go to Sign Up
-      </Button>
+    <CenteredContainer>
+      {/* <View> */}
+        <Text 
+        variant="headlineSmall"
+        style={globalStyles.title}>
+          Do You Belong Here?
+        </Text>
+        
+        <Button 
+          mode="text" 
+          onPress={() => router.push('/auth/login')}
+          style={globalStyles.button}
+          labelStyle={{ textDecorationLine: 'underline' }}
+          compact
+        >
+          Yes
+        </Button>
+        
+        <Button 
+          mode="outlined"
+          onPress={() => router.push('/auth/signup')}
+          style={[globalStyles.button, {marginTop: '100px'}]}
+          // labelStyle={{ textDecorationLine: 'underline' }}
+          // compact
+        >
+          Join Us
+        </Button>
 
-      <Button 
-        mode="outlined" 
-        onPress={() => router.push('/user/profile')}
-      >
-        Go to Profile Page
-      </Button>
-    </View>
+        {/* <Button 
+          mode="outlined" 
+          onPress={() => router.push('/user/profile')}
+        >
+          Go to Profile Page
+        </Button> */}
+      {/* </View> */}
+    </CenteredContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  title: {
-    marginBottom: 40,
-    textAlign: 'center',
-  },
-  button: {
-    marginVertical: 8,
-    minWidth: 200,
-  },
-});

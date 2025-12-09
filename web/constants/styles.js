@@ -3,7 +3,7 @@ export const formStyles = {
     borderWidth: 1,           // Not 'border'
     borderColor: '#fff',
     padding: 20,
-    width: '50%',
+    width: '20%',
   },
   title: {
     marginBottom: 40,
@@ -25,4 +25,15 @@ export const profileStyles = {
         padding: 20,
         width: '50%',
     }
+}
+
+export const globalStyles = {
+  button: {
+    width: '100px',
+    marginTop: 2
+  },
+  title: {
+    // marginBottom: 20,
+    textAlign: 'center',
+  }
 }

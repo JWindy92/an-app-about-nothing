@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
-import { Text, TextInput } from 'react-native-paper';
-import Button from './Button';
-import Input from './Input';
+import { Text, Button, TextInput } from 'react-native-paper';
 
 export default function LoginForm({ onLoginSuccess, styles}) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-
   const handleSubmit = async () => {
     if (!email || !password) {
       Alert.alert('Error', 'Please fill in all fields');
@@ -60,11 +57,12 @@ export default function LoginForm({ onLoginSuccess, styles}) {
             editable={!isSubmitting}
         />
 
-      <Button 
-        title={isSubmitting ? "Signing in..." : "Login"} 
-        onPress={handleSubmit}
-        disabled={isSubmitting}
-      />
+        <Button 
+          onPress={handleSubmit}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Signing in..." : "Login"}
+        </Button>
     </View>
   );
 }

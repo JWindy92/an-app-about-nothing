@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
-import { Text } from 'react-native-paper';
-import Button from './Button';
-import Input from './Input';
+import { Text, TextInput, Button } from 'react-native-paper';
 
 export default function SignupForm({ onSignupSuccess, styles }) {
   const [email, setEmail] = useState('');
@@ -51,33 +49,34 @@ export default function SignupForm({ onSignupSuccess, styles }) {
       <Text variant="headlineLarge" style={styles?.title}>
         Register
       </Text>
-      <Input 
-        placeholder="Email" 
+      <TextInput
+        label="Email"
         value={email}
         onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        editable={!isSubmitting}
+        mode="outlined"
       />
-      <Input 
-        placeholder="Password" 
+      <TextInput
+        label="Password"
         value={password}
+        secureTextEntry={true}
         onChangeText={setPassword}
-        secureTextEntry
+        mode="outlined"
         editable={!isSubmitting}
       />
-      <Input 
-        placeholder="Confirm Password" 
+      <TextInput
+        label="Confirm Password"
         value={confirmPassword}
+        secureTextEntry={true}
         onChangeText={setConfirmPassword}
-        secureTextEntry
+        mode="outlined"
         editable={!isSubmitting}
       />
       <Button 
-        title={isSubmitting ? "Creating account..." : "Sign Up"} 
         onPress={handleSubmit}
         disabled={isSubmitting}
-      />
+      >
+      {isSubmitting ? "Creating account..." : "Sign Up"}
+      </Button>
     </View>
   );
 }
