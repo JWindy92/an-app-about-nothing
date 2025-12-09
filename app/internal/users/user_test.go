@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/JWindy92/an-app-about-nothing/internal/common"
+	"github.com/JWindy92/an-app-about-nothing/internal/auth"
 	"github.com/JWindy92/an-app-about-nothing/internal/datastore"
 )
 
@@ -25,7 +25,7 @@ var db_cfg = datastore.Config{
 
 func TestSave(t *testing.T) {
 	svc := UserService{
-		Hasher: &common.DummyPasswordHasher{},
+		Authenticator: &auth.DummyAuthenticator{},
 	}
 	db := datastore.PostgresDB{}
 	err := db.Connect(db_cfg)
@@ -38,7 +38,7 @@ func TestSave(t *testing.T) {
 	db.DB.AutoMigrate(&User{})
 
 	// err = u.Save(&db)
-	err = svc.SaveUser(&db, u)
+	err = svc.SaveUser(&db, &u)
 	if err != nil {
 		t.Errorf("something went wrong: %v", err)
 	}

@@ -2,13 +2,17 @@ package users
 
 import "github.com/JWindy92/an-app-about-nothing/internal/datastore"
 
+type UserAuthenticator interface {
+	PasswordHasher
+	CheckPassword(string, string) (bool, error)
+}
 type UserService struct {
-	Hasher PasswordHasher
+	Authenticator UserAuthenticator
 }
 
-func (s *UserService) SaveUser(db *datastore.PostgresDB, user User) error {
+func (s *UserService) SaveUser(db *datastore.PostgresDB, user *User) error {
 	if user.Password != "" {
-		user.PasswordHash = s.Hasher.ToHash(user.Password)
+		user.PasswordHash = s.Authenticator.ToHash(user.Password)
 	}
 	return user.Save(db)
 }
