@@ -2,15 +2,16 @@ package datastore
 
 import (
 	"context"
-	"database/sql"
 	"fmt"
 	"time"
 
 	_ "github.com/lib/pq"
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
 )
 
 type PostgresDB struct {
-	DB *sql.DB
+	DB *gorm.DB
 }
 
 type Config struct {
@@ -24,22 +25,26 @@ type Config struct {
 	// TODO: connection pooling
 }
 
-// Connect establishes a connection to the PostgreSQL database
 func (p *PostgresDB) Connect(cfg Config) error {
-	connStr := fmt.Sprintf(
+	dsn := fmt.Sprintf(
 		"host=%s port=%d user=%s password=%s dbname=%s sslmode=%s",
 		cfg.Host, cfg.Port, cfg.User, cfg.Password, cfg.Database, cfg.SSLMode,
 	)
 
-	db, err := sql.Open("postgres", connStr)
+	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
-		return fmt.Errorf("failed to open database: %w", err)
+		return fmt.Errorf("failed to connect: %w", err)
 	}
 
-	// Configure connection pool
-	db.SetMaxOpenConns(25)
-	db.SetMaxIdleConns(5)
-	db.SetConnMaxLifetime(5 * time.Minute)
+	// Get underlying sql.DB for connection pool config
+	sqlDB, err := db.DB()
+	if err != nil {
+		return fmt.Errorf("failed to get sql.DB: %w", err)
+	}
+
+	sqlDB.SetMaxOpenConns(25)
+	sqlDB.SetMaxIdleConns(5)
+	sqlDB.SetConnMaxLifetime(5 * time.Minute)
 
 	p.DB = db
 	return nil
@@ -51,7 +56,12 @@ func (p *PostgresDB) Ping(ctx context.Context) error {
 		return fmt.Errorf("database connection is nil")
 	}
 
-	if err := p.DB.PingContext(ctx); err != nil {
+	sqlDB, err := p.DB.DB()
+	if err != nil {
+		return fmt.Errorf("failed to get sql.DB: %w", err)
+	}
+
+	if err := sqlDB.PingContext(ctx); err != nil {
 		return fmt.Errorf("failed to ping database: %w", err)
 	}
 
@@ -64,14 +74,19 @@ func (p *PostgresDB) HealthCheck(ctx context.Context) error {
 		return fmt.Errorf("database connection is nil")
 	}
 
-	// Test query execution
+	// Test query execution using GORM
 	var result int
-	if err := p.DB.QueryRowContext(ctx, "SELECT 1").Scan(&result); err != nil {
+	if err := p.DB.WithContext(ctx).Raw("SELECT 1").Scan(&result).Error; err != nil {
 		return fmt.Errorf("health check query failed: %w", err)
 	}
 
 	// Check connection pool stats
-	stats := p.DB.Stats()
+	sqlDB, err := p.DB.DB()
+	if err != nil {
+		return fmt.Errorf("failed to get sql.DB: %w", err)
+	}
+
+	stats := sqlDB.Stats()
 	if stats.OpenConnections == 0 {
 		return fmt.Errorf("no open database connections")
 	}
@@ -81,8 +96,9 @@ func (p *PostgresDB) HealthCheck(ctx context.Context) error {
 
 // Close closes the database connection
 func (p *PostgresDB) Close() error {
-	if p.DB != nil {
-		return p.DB.Close()
+	sqlDB, err := p.DB.DB()
+	if err != nil {
+		return err
 	}
-	return nil
+	return sqlDB.Close()
 }

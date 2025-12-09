@@ -1,1 +1,28 @@
 package users
+
+import "github.com/JWindy92/an-app-about-nothing/internal/datastore"
+
+type UserService struct {
+	Hasher PasswordHasher
+}
+
+func (s *UserService) SaveUser(db *datastore.PostgresDB, user User) error {
+	if user.Password != "" {
+		user.PasswordHash = s.Hasher.ToHash(user.Password)
+	}
+	return user.Save(db)
+}
+
+// FindByEmail retrieves a user by email
+func (s *UserService) FindByEmail(db *datastore.PostgresDB, email string) (*User, error) {
+	var user User
+	err := db.DB.Where("email = ?", email).First(&user).Error
+	return &user, err
+}
+
+// FindByEmail retrieves a user by email
+func (s *UserService) FindById(db *datastore.PostgresDB, id int) (*User, error) {
+	var user User
+	err := db.DB.Where("email = ?", id).First(&user).Error
+	return &user, err
+}
