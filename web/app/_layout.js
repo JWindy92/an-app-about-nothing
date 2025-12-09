@@ -9,6 +9,8 @@ const theme = {
     background: '#000000',
     surface: '#000000',
     text: '#FFFFFF',
+    onSurface: '#FFFFFF',      // Input text color
+    onSurfaceVariant: '#999',
   },
 };
 
@@ -25,6 +27,7 @@ export default function Layout() {
         <Stack.Screen name="index" options={{ title: 'Home' }} />
         <Stack.Screen name="auth/login" options={{ title: 'Login' }} />
         <Stack.Screen name="auth/signup" options={{ title: 'Sign Up' }} />
+        <Stack.Screen name="user/profile" options={{ title: 'Profile' }} />
       </Stack>
     </PaperProvider>
   );

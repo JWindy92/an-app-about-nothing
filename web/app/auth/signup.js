@@ -8,7 +8,7 @@ import { formStyles } from '../../constants/styles';
 export default function Signup() {
   const handleSignupSuccess = (data) => {
     console.log('User created:', data);
-    // Navigate to login or dashboard
+    router.replace("/user/profile")
   };
 
   return (
@@ -17,17 +17,3 @@ export default function Signup() {
     </CenteredContainer>
   );
 }
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     justifyContent: 'center',
-//     padding: 20,
-//   },
-//   title: {
-//     fontSize: 24,
-//     fontWeight: 'bold',
-//     marginBottom: 30,
-//     textAlign: 'center',
-//   },
-// });

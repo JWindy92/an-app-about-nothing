@@ -26,6 +26,13 @@ export default function Home() {
       >
         Go to Sign Up
       </Button>
+
+      <Button 
+        mode="outlined" 
+        onPress={() => router.push('/user/profile')}
+      >
+        Go to Profile Page
+      </Button>
     </View>
   );
 }

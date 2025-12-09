@@ -1,14 +1,18 @@
 import { View, StyleSheet } from 'react-native';
 import { Text, Button, TextInput } from 'react-native-paper';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoginForm from '../../components/LoginForm';
 import CenteredContainer from '../../components/CenteredContainer';
 import { formStyles } from '../../constants/styles';
+import { useRouter } from 'expo-router';
 
 
 export default function Login() {
-  const handleLoginSuccess = (data) => {
+  const router = useRouter();
+  const handleLoginSuccess = async (data) => {
     console.log('User logged in:', data);
-    // Navigate to dashboard or store token
+    await AsyncStorage.setItem('user', JSON.stringify(data.user));
+    router.replace("/user/profile");
   };
 
   return (
@@ -17,17 +21,3 @@ export default function Login() {
     </CenteredContainer>
   );
 }
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     justifyContent: 'center',
-//     padding: 20,
-//   },
-//   title: {
-//     fontSize: 24,
-//     fontWeight: 'bold',
-//     marginBottom: 30,
-//     textAlign: 'center',
-//   },
-// });

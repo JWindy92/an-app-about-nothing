@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
-import { Text } from 'react-native-paper';
+import { Text, TextInput } from 'react-native-paper';
 import Button from './Button';
 import Input from './Input';
 
@@ -45,21 +45,21 @@ export default function LoginForm({ onLoginSuccess, styles}) {
         <Text variant="headlineLarge" style={styles?.title}>
             Login
         </Text>
-      <Input 
-        placeholder="Email" 
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-        editable={!isSubmitting}
-      />
-      <Input 
-        placeholder="Password" 
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-        editable={!isSubmitting}
-      />
+        <TextInput
+            label="Email"
+            value={email}
+            onChangeText={setEmail}
+            mode="outlined"
+        />
+        <TextInput
+            label="Password"
+            value={password}
+            secureTextEntry={true}
+            onChangeText={setPassword}
+            mode="outlined"
+            editable={!isSubmitting}
+        />
+
       <Button 
         title={isSubmitting ? "Signing in..." : "Login"} 
         onPress={handleSubmit}
