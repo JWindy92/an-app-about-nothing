@@ -7,14 +7,15 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
+    {/* <View> */}
       <Text variant="headlineLarge" style={styles.title}>
+      {/* <Text variant="headlineLarge"> */}
         An App About Nothing
       </Text>
       
       <Button 
         mode="contained" 
         onPress={() => router.push('/auth/login')}
-        style={styles.button}
       >
         Go to Login
       </Button>
@@ -22,7 +23,6 @@ export default function Home() {
       <Button 
         mode="outlined" 
         onPress={() => router.push('/auth/signup')}
-        style={styles.button}
       >
         Go to Sign Up
       </Button>

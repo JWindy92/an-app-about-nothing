@@ -1,6 +1,9 @@
 import { View, StyleSheet } from 'react-native';
 import { Text, Button, TextInput } from 'react-native-paper';
-import SignupForm from '../../components/RegisterForm';
+import SignupForm from '../../components/SignupForm';
+import CenteredContainer from '../../components/CenteredContainer';
+import { formStyles } from '../../constants/styles';
+
 
 export default function Signup() {
   const handleSignupSuccess = (data) => {
@@ -9,23 +12,22 @@ export default function Signup() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Sign Up</Text>
-      <SignupForm onSignupSuccess={handleSignupSuccess} />
-    </View>
+    <CenteredContainer>
+      <SignupForm onLoginSuccess={handleSignupSuccess} styles={formStyles}/>
+    </CenteredContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 30,
-    textAlign: 'center',
-  },
-});
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     justifyContent: 'center',
+//     padding: 20,
+//   },
+//   title: {
+//     fontSize: 24,
+//     fontWeight: 'bold',
+//     marginBottom: 30,
+//     textAlign: 'center',
+//   },
+// });

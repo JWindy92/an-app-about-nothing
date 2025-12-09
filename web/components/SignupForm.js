@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { View, StyleSheet, Alert } from 'react-native';
+import { Text } from 'react-native-paper';
 import Button from './Button';
 import Input from './Input';
 
-export default function SignupForm({ onSignupSuccess }) {
+export default function SignupForm({ onSignupSuccess, styles }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -46,7 +47,10 @@ export default function SignupForm({ onSignupSuccess }) {
   };
 
   return (
-    <View style={styles.form}>
+    <View style={styles?.form}>
+      <Text variant="headlineLarge" style={styles?.title}>
+        Register
+      </Text>
       <Input 
         placeholder="Email" 
         value={email}
@@ -77,9 +81,3 @@ export default function SignupForm({ onSignupSuccess }) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  form: {
-    width: '100%',
-  },
-});
